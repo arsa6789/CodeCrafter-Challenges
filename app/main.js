@@ -7,6 +7,7 @@ const rl = readline.createInterface({
 });
 rl.on('line',(commad)=>{
   console.log(`${commad}: command not found`)
+  rl.prompt();
 })
 
 rl.prompt();
