@@ -10,10 +10,7 @@ rl.on('line',(commad)=>{
     rl.close();
     return;
   }
-  else{
-      console.log(`${commad}: command not found`)
-  }
-  if(commad==="echo "){
+  else if(commad==="echo "){
     console.log(commad.slice(5))
   }
   else{
