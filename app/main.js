@@ -10,7 +10,7 @@ rl.on('line',(command)=>{
     rl.close();
     return;
   }
-  else if(command.startsWith == "echo "){
+  else if(command.startsWith("echo ")){
     console.log(commad.slice(6))
     return;
   }
