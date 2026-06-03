@@ -6,10 +6,12 @@ const rl = readline.createInterface({
   prompt: "$ ",
 });
 rl.on('line',(commad)=>{
-  console.log(`${commad}: command not found`)
   if(commad==="exit"){
     rl.close();
     return;
+  }
+  else{
+      console.log(`${commad}: command not found`)
   }
   rl.prompt();
 })
