@@ -5,6 +5,8 @@ const rl = readline.createInterface({
   output: process.stdout,
   prompt: "$ ",
 });
-
+rl.on('line',(commad)=>{
+  console.log(`${commad}: command not found`)
+})
 
 rl.prompt();
