@@ -12,6 +12,7 @@ rl.on('line',(command)=>{
   }
   else if(command.startsWith("echo ")){
     console.log(command.slice(5))
+    rl.prompt()
     return;
   }
   else{
