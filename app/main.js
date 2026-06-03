@@ -6,11 +6,11 @@ const rl = readline.createInterface({
   prompt: "$ ",
 });
 rl.on('line',(command)=>{
-  if(command==="exit"){
+  if(command == "exit"){
     rl.close();
     return;
   }
-  else if(command==="echo"){
+  else if(command == "echo"){
     console.log(commad.slice(6))
     return;
   }
