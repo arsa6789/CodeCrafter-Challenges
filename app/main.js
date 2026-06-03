@@ -5,17 +5,17 @@ const rl = readline.createInterface({
   output: process.stdout,
   prompt: "$ ",
 });
-rl.on('line',(commad)=>{
-  if(commad==="exit"){
+rl.on('line',(command)=>{
+  if(command==="exit"){
     rl.close();
     return;
   }
-  else if(commad==="echo"){
+  else if(command==="echo"){
     console.log(commad.slice(6))
     return;
   }
   else{
-    console.log(`${commad}: command not found`)
+    console.log(`${command}: command not found`)
   }
   rl.prompt();
 })
