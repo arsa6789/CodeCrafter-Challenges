@@ -13,6 +13,12 @@ rl.on('line',(commad)=>{
   else{
       console.log(`${commad}: command not found`)
   }
+  if(commad==="echo "){
+    console.log(commad.slice(5))
+  }
+  else{
+    console.log(`${commad}: command not found`)
+  }
   rl.prompt();
 })
 
