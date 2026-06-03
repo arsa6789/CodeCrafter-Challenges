@@ -11,7 +11,7 @@ rl.on('line',(command)=>{
     return;
   }
   else if(command.startsWith("echo ")){
-    console.log(commad.slice(6))
+    console.log(command.slice(5))
     return;
   }
   else{
