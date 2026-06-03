@@ -12,6 +12,7 @@ rl.on('line',(commad)=>{
   }
   else if(commad==="echo"){
     console.log(commad.slice(5))
+    return;
   }
   else{
     console.log(`${commad}: command not found`)
