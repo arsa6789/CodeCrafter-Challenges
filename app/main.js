@@ -6,30 +6,36 @@ const rl = readline.createInterface({
   prompt: "$ ",
 });
 rl.on('line',(command)=>{
-  executeCommand(command)
-  if(!rl.close){
-    rl.prompt();
-  }
   const commands = {
-    echo:(input)=>{
-      console.log(input.toString.split(',').join(' '))
+    echo: (args) => {
+      console.log(args.join(' '));
     },
-    type:(input)=>{
-      commands[input] ? console.log(`${input} is a shell builtin`) : console.log(`${input}: not found`)
+    type: (args) => {
+      const name = args[0];
+      if (commands[name]) {
+        console.log(`${name} is a shell builtin`);
+      } else {
+        console.log(`${name}: not found`);
+      }
     },
-    exit: ()=>{
+    exit: () => {
       rl.close();
-      return;
+    },
+  };
+
+  function executeCommand(input) {
+    const [commandName, ...args] = input.trim().split(/\s+/);
+    if (commands[commandName]) {
+      commands[commandName](args);
+    } else {
+      console.log(`${input}: command not found`);
     }
   }
-  function executeCommand(input){
-    [commandName, ...args] = input.trim().split(' ')
-    if(commands[commandName]){
-      commands[commandName](args)
-    }
-    else{
-      return console.log(`${input}: command not found`)
-    }
+
+  executeCommand(command);
+
+  if (command.trim() !== 'exit') {
+    rl.prompt();
   }
 })
 
